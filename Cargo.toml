@@ -1,0 +1,29 @@
+[package]
+name = "cs2-sharecode"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT OR Apache-2.0"
+description = "Encode and decode CS2/CS:GO match share codes (CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx)"
+repository = "https://github.com/yugosativa/cs2-sharecode"
+documentation = "https://docs.rs/cs2-sharecode"
+readme = "README.md"
+keywords = ["cs2", "csgo", "steam", "sharecode", "demo"]
+categories = ["encoding", "games", "parser-implementations"]
+exclude = [".github/"]
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", optional = true }
+
+[dev-dependencies]
+proptest = "1"
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
